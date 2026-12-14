@@ -82,7 +82,12 @@ def main():
             run(["git", "remote", "add", "origin", remote])
 
         # Upload
-        run(["git", "push", "-u", "origin", "main"])
+        subprocess.run(
+            ["git", "-c", "credential.helper=", "push", "-u", "origin", "main"],
+            cwd=PROJECT,
+            check=True,
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "1", "GIT_ASKPASS": ""}
+        )
 
         print("\nSUCCESS: Project uploaded to GitHub.")
         print(f"https://github.com/{username}/{repo}")
