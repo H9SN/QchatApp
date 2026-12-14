@@ -6,8 +6,12 @@ import sys
 PROJECT = "/storage/emulated/0/Fox/QchatApp"
 
 def run(cmd):
-    print("\n>", " ".join(cmd))
-    subprocess.run(cmd, cwd=PROJECT, check=True)
+    print("\\n>", " ".join(cmd))
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "1"
+    env["GIT_ASKPASS"] = ""
+    subprocess.run(cmd, cwd=PROJECT, check=True, env=env)
+
 
 def main():
     os.chdir(PROJECT)
