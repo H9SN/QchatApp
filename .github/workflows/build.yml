@@ -46,7 +46,7 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Build Qchat EXE
-        run: npm run dist
+        run: npm run dist -- --publish never
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
